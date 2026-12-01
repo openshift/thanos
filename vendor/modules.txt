@@ -683,8 +683,8 @@ github.com/json-iterator/go
 # github.com/julienschmidt/httprouter v1.3.0
 ## explicit; go 1.7
 github.com/julienschmidt/httprouter
-# github.com/klauspost/compress v1.17.7
-## explicit; go 1.20
+# github.com/klauspost/compress v1.17.7 => github.com/openshift-sustaining/compress v1.17.11-sec.1
+## explicit; go 1.21
 github.com/klauspost/compress
 github.com/klauspost/compress/flate
 github.com/klauspost/compress/fse
@@ -1630,3 +1630,4 @@ k8s.io/utils/clock
 # k8s.io/klog => github.com/simonpasquier/klog-gokit v0.3.0
 # k8s.io/klog/v2 => github.com/simonpasquier/klog-gokit/v3 v3.0.0
 # golang.org/x/net => github.com/openshift-sustaining/net v0.35.0-sec.4
+# github.com/klauspost/compress => github.com/openshift-sustaining/compress v1.17.11-sec.1
