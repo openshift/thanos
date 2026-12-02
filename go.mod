@@ -1,6 +1,6 @@
 module github.com/thanos-io/thanos
 
-go 1.18
+go 1.20
 
 require (
 	cloud.google.com/go/storage v1.30.1 // indirect
@@ -270,3 +270,5 @@ replace (
 	k8s.io/klog => github.com/simonpasquier/klog-gokit v0.3.0
 	k8s.io/klog/v2 => github.com/simonpasquier/klog-gokit/v3 v3.0.0
 )
+
+replace github.com/klauspost/compress => github.com/openshift-sustaining/compress v1.17.9-sec.1
