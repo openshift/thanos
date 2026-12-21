@@ -7,13 +7,14 @@ COPY . .
 ENV GOTOOLCHAIN=local
 ENV CGO_ENABLED=1
 ENV GOEXPERIMENT=strictfipsruntime
+ENV GOFIPS140=certified
 
 # Konflux prepends: . /cachi2/cachi2.env && …
 # cachi2.env often sets GOFLAGS=-mod=mod, which makes the compiler expect module zips under the
 # prefetch cache (…/pkg/mod/cache/download/*.zip) that Thanos builds hit as missing. The submodule
 # ships vendor/; -mod=vendor avoids that. Pass -mod/-tags on the CLI so they override GOFLAGS.
 ARG TARGETOS TARGETARCH
-RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -mod=vendor -tags=netgo,slicelabels -o /go/bin/thanos ./cmd/thanos
+RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -mod=vendor -tags=netgo,slicelabels,no_openssl -o /go/bin/thanos ./cmd/thanos
 
 # ART/Doozer handles base image pinning
 FROM registry.redhat.io/ubi9/ubi-minimal:latest
